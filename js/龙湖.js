@@ -99,6 +99,44 @@ function clickNonClickableByBounds(boundsString, maxRetries, retryDelay) {
     Tap(centerX, centerY);
 }
 
+//点击第n个&可超时
+function clickNthNonClickableN(targetText, n, maxRetries, retryDelay) {
+    var foundCount = 0;
+
+    for (var attempt = 1; attempt <= maxRetries; attempt++) {
+        var targets = text(targetText).find();
+        if (targets.length > 0) {
+            // 检查是否存在足够的匹配项
+            if (foundCount + targets.length >= n) {
+                // 找到第n个匹配项
+                var targetIndex = n - foundCount - 1;
+                var target = targets[targetIndex];
+
+                // 尝试直接使用click函数点击目标控件
+                if (target.clickable()) {
+                    target.click();
+                    foundCount++;
+                    return;
+                } else {
+                    // 如果clickable属性为false，尝试使用坐标点击
+                    var centerX = target.bounds().centerX();
+                    var centerY = target.bounds().centerY();
+
+                    click(centerX, centerY);
+                    foundCount++;
+                    return;
+                }
+            } else {
+                // 增加已找到的计数
+                foundCount += targets.length;
+            }
+        } else {
+            sleep(retryDelay);
+        }
+    }
+    toast("达到最大重试次数，未找到第 " + n + " 个匹配项：" + targetText);
+}
+
 
 function handle() {
     id("tiv_mine").findOne().click();
@@ -113,14 +151,15 @@ function handle() {
     clickNonClickableByBounds("(0,1610,1080,1769)", 3, 500);   //S2
     clickNonClickable("获取更多抽奖机会", 3, 500);
     sleep(1000);
-    clickNonClickable("签 到", 3, 500);
-    // sleep(1000);
-    // clickNonClickable("返回", 3, 500);
-    // sleep(1000);
-    // clickNonClickableByBounds("(0,1610,1080,1769)", 3, 500); //S2
-    // sleep(1000);
-    // clickNonClickableByBounds("(117,1712,963,1847)", 3, 500); //马上抽奖
-    sleep(99999);
+    clickNthNonClickableN("签 到", 1,2, 500);//clickNonClickable("签 到", 3, 500);
+    sleep(1000);
+    clickNonClickable("返回", 3, 500);
+    sleep(2900);
+    clickNonClickableByBounds("(0,1610,1080,1769)", 3, 500); //S2
+    sleep(3000);
+    //马上抽奖
+    click(500/1080*device.width,1795/2400*device.height);
+    sleep(6500);
 
 } 
  
