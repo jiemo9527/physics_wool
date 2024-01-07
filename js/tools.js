@@ -154,6 +154,3 @@ function clickNonClickableN(selector, n, maxRetries, retryDelay) {
     toast("达到最大重试次数，未找到第 " + n + " 个匹配项：" + selector);
 }
 
-
-
-clickNonClickable("关闭按钮",3,3500);
