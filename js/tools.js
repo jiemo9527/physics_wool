@@ -113,7 +113,7 @@ function clickNonClickableByBounds(boundsString, maxRetries, retryDelay) {
     // console.log("目标区域中心点坐标：" + centerX + ", " + centerY);
 
     // 使用click函数点击目标区域的中心点
-    Tap(centerX, centerY);
+    click(centerX, centerY);
 }
 
 //点击第n个text/id;可超时
@@ -153,3 +153,7 @@ function clickNonClickableN(selector, n, maxRetries, retryDelay) {
     }
     toast("达到最大重试次数，未找到第 " + n + " 个匹配项：" + selector);
 }
+
+
+
+clickNonClickable("关闭按钮",3,3500);
