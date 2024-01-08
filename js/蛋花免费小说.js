@@ -94,32 +94,22 @@ function handle() {
     sleep(3800);
     if (id("c0p").exists()) {
         className("android.widget.FrameLayout").clickable(true).depth(10).findOne().click()
-        id("d3u").findOne().click();
-        sleep(500);
-        click(device.width / 2, device.height / 2);
-        //home();
-        sleep(3 * 3600 * 1000);
     } else {
         id("xl").waitFor();
         sleep(100);
         if (text("继续听").exists()) {
             clickNonClickable("继续听", 2, 500);
-            // clickNonClickable("#a84", 2, 500);
-            id("d3u").findOne().click();
-            sleep(500);
-            click(device.width / 2, device.height / 2);
-            //home();
-            sleep(3 * 3600 * 1000);
         } else {
             clickNonClickable("继续阅读", 3, 500);
             className("android.widget.FrameLayout").clickable(true).depth(10).findOne().click()
-            id("d3u").findOne().click();
-            sleep(500);
-            click(device.width / 2, device.height / 2);
-            //home();
-            sleep(3 * 3600 * 1000);
+
         }
     }
+    id("d3u").findOne().click();
+    sleep(500);
+    click(device.width / 2, device.height / 2);
+    //FloatingCurrentAPP();
+    sleep(3 * 3600 * 1000);
 
 
 }
