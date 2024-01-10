@@ -175,6 +175,27 @@ function BrushVideos(a,b){
         }
 }
 
+//刷新闻
+function BrushNews(news,next_item) {
+    for (j = 0; j < news; j++) {
+        for (var i = 0; i < 6; i++) {
+            // 生成随机坐标和滑动时间
+            var startX = random(800 / 1440 * device.width, 1100 / 1440 * device.width);
+            var startY = random(1410 / 3168 * device.height, 1760 / 3168 * device.height);
+            var endX = random(900 / 1440 * device.width, 1020 / 1440 * device.width);
+            var endY = random(1090 / 3168 * device.height, 1240 / 3168 * device.height);
+            var duration = random(420, 720);
+
+            swipe(startX, startY, endX, endY, duration);
+            toastLog(APP_name + "计数器：" + (j + 1));
+            // 生成随机数
+            sleep(random(3660, 4100));
+        }
+        clickNonClickable(next_item, 5, 500);
+    }
+
+}
+
 //浮窗当前APP
 function FloatingCurrentAPP() {
     sleep(500);
